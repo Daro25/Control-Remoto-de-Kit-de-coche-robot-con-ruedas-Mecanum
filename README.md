@@ -1,2 +1,33 @@
-# Control-Remoto-de-Kit-de-coche-robot-con-ruedas-Mecanum
-Sistema de control inalámbrico por Bluetooth para un coche robot de sumo con ruedas Mecanum, compuesto por una aplicación Android (com.droa.kartbluetooth) con soporte para gamepad físico y interfaz táctil, y un firmware en Arduino enfocado en tracción, precisión y respuesta rápida en combate.
+# Control Remoto de Kit de Coche Robot con Ruedas Mecanum
+
+Sistema de control inalámbrico por Bluetooth para un coche robot de sumo con ruedas Mecanum, integrado por una aplicación Android (`com.droa.kartbluetooth`) con soporte para **gamepad físico** y controles táctiles, y un firmware en **Arduino** diseñado para priorizar tracción, precisión en maniobras y respuesta inmediata en combate.
+
+---
+
+## Características principales
+
+* **Control dual (Gamepad + Interfaz táctil):** Permite pilotar el kart mediante mando físico (`onGenericMotionEvent`, `onKeyDown` / `onKeyUp`) consumiendo eventos del sistema para evitar navegaciones accidentales, manteniendo un joystick táctil (`JoystickView`) y lectura de telemetría en tiempo real.
+* **Marchas escalonadas (`0.4x`, `0.7x`, `1.0x`):** Modula el factor de fuerza (`force`) para alternar entre posicionamiento fino, giros medidos y empuje máximo sin perder adherencia ni generar derrapes bruscos.
+* **Modo carrera / acción (`modo = 0` / `1`):** Controlable desde el botón `X` y botones superiores/gatillos (`L1`/`L2`/`R1`/`R2`) del gamepad, o desde la interfaz (`btnRun` / `wheelSelect`).
+* **Protocolo serial de 4 tokens:** Envía tramas compactas con el formato `%x,y,modo,force#` (coordenadas y fuerza en punto flotante; modo en entero).
+* **Control no bloqueante en Arduino:** Parsea la trama entrante, calcula el PWM escalado (rango base de `120` a `255` con apoyo de `math.h`) y aplica las máscaras de dirección sobre registros de desplazamiento `74HC595` sin bloquear el bucle principal.
+* **Temas Light / Dark y diseño horizontal:** Incluye soporte para tema claro y oscuro (`themes.xml` y `values-night/themes.xml`), fuentes monoespaciadas para telemetría (`tvStatus`, `txtDatosEnv`) y fondos geométricos adaptados a orientación horizontal (`bg_geometric_light` / `bg_geometric_dark`).
+
+---
+
+## Arquitectura del sistema
+
+```text
+[Gamepad Físico / Pantalla Táctil]
+                │
+                ▼
+  App Android (com.droa.kartbluetooth)
+   ├─ JoystickView + Controles de marcha (1, 2, 3) y modo RUN
+   ├─ Telemetría en tiempo real (X, Y, Fuerza, trama enviada)
+   └─ Envío Bluetooth Serial: "%x,y,modo,force#"
+                │
+                ▼
+         Firmware Arduino
+   ├─ Lectura y parseo no bloqueante de trama
+   ├─ Escalado de velocidad por marcha y cálculo PWM (120–255)
+   └─ Salida hacia registros 74HC595 y control de motores Mecanum
