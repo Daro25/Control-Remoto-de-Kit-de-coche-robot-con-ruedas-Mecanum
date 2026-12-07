@@ -1,7 +1,11 @@
 # Control Remoto de Kit de Coche Robot con Ruedas Mecanum
 
 Sistema de control inalámbrico por Bluetooth para un coche robot de sumo con ruedas Mecanum, integrado por una aplicación Android (`com.droa.kartbluetooth`) con soporte para **gamepad físico** y controles táctiles, y un firmware en **Arduino** diseñado para priorizar tracción, precisión en maniobras y respuesta inmediata en combate.
+## Vista previa de la aplicación
 
+| Modo Oscuro | Modo Claro |
+| :---: | :---: |
+| ![Modo Oscuro](screenshots/app_dark.jpeg) | ![Modo Claro](screenshots/app_light.jpeg) |
 ---
 
 ## Características principales
