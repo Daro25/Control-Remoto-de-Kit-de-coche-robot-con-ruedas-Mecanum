@@ -29,8 +29,9 @@ Al conectar un mando físico al dispositivo Android, el control funciona de la s
 * **Activar desplazamiento:** Presiona `X` o los ganchos superiores/gatillos para activar el desplazamiento.
 * **Desplazarse o girar en el mismo lugar:** Mueve el **stick izquierdo** para dirigir el desplazamiento o girar sobre su propio eje.
 * **Límite de velocidad (`1`, `2`, `3` en orden `Y`, `B`, `A`):** Los botones `Y`, `B` y `A` corresponden en ese orden a las velocidades `1`, `2` y `3`, aplicando únicamente un **límite de velocidad** máximo al movimiento.
-* 
+
 ---
+
 ## Instrucciones de instalación y compilación
 
 1. **Aplicación Android:**
