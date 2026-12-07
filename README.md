@@ -1,11 +1,15 @@
-# Control Remoto de Kit de Coche Robot con Ruedas Mecanum
+# Control Remoto de Kit de Coche Robot con Ruedas Mecanum (LAFVIN)
 
-Sistema de control inalámbrico por Bluetooth para un coche robot de sumo con ruedas Mecanum, integrado por una aplicación Android (`com.droa.kartbluetooth`) con soporte para **gamepad físico** y controles táctiles, y un firmware en **Arduino** diseñado para priorizar tracción, precisión en maniobras y respuesta inmediata en combate.
+Sistema de control inalámbrico por Bluetooth desarrollado para un kit de coche robot con ruedas Mecanum de la marca **LAFVIN**, integrado por una aplicación Android (`com.droa.kartbluetooth`) con soporte para **gamepad físico** y controles táctiles, y un firmware en **Arduino** (`carroArduino.ino`) diseñado para priorizar tracción, precisión en maniobras y respuesta inmediata en combate de sumo.
+
+---
+
 ## Vista previa de la aplicación
 
 | Modo Oscuro | Modo Claro |
 | :---: | :---: |
 | ![Modo Oscuro](screenshots/app_dark.jpeg) | ![Modo Claro](screenshots/app_light.jpeg) |
+
 ---
 
 ## Características principales
@@ -16,6 +20,21 @@ Sistema de control inalámbrico por Bluetooth para un coche robot de sumo con ru
 * **Protocolo serial de 4 tokens:** Envía tramas compactas con el formato `%x,y,modo,force#` (coordenadas y fuerza en punto flotante; modo en entero).
 * **Control no bloqueante en Arduino:** Parsea la trama entrante, calcula el PWM escalado (rango base de `120` a `255` con apoyo de `math.h`) y aplica las máscaras de dirección sobre registros de desplazamiento `74HC595` sin bloquear el bucle principal.
 * **Temas Light / Dark y diseño horizontal:** Incluye soporte para tema claro y oscuro (`themes.xml` y `values-night/themes.xml`), fuentes monoespaciadas para telemetría (`tvStatus`, `txtDatosEnv`) y fondos geométricos adaptados a orientación horizontal (`bg_geometric_light` / `bg_geometric_dark`).
+
+---
+
+## Instrucciones de instalación y compilación
+
+1. **Aplicación Android:**
+   * Descomprime el archivo `KartBluetooth.zip` dentro de tu carpeta de proyectos de Android Studio (por ejemplo, `AndroidStudioProjects/`).
+   * Abre el proyecto en Android Studio, espera a que finalice la sincronización de Gradle y compila/instala la aplicación (`com.droa.kartbluetooth`) en tu dispositivo Android.
+
+2. **Firmware del robot (Arduino):**
+   * Abre el archivo `carroArduino.ino` en el Arduino IDE.
+   * Selecciona la placa y el puerto COM correspondientes a tu controlador, compila el código y súbelo al robot.
+
+3. **Conexión y pruebas:**
+   * Enciende el kit de coche robot LAFVIN, vincula y selecciona el módulo Bluetooth desde la aplicación y verifica la telemetría (`tvStatus` y `txtDatosEnv`) antes de realizar pruebas en pista.
 
 ---
 
@@ -31,7 +50,7 @@ Sistema de control inalámbrico por Bluetooth para un coche robot de sumo con ru
    └─ Envío Bluetooth Serial: "%x,y,modo,force#"
                 │
                 ▼
-         Firmware Arduino
+     Firmware (carroArduino.ino)
    ├─ Lectura y parseo no bloqueante de trama
    ├─ Escalado de velocidad por marcha y cálculo PWM (120–255)
    └─ Salida hacia registros 74HC595 y control de motores Mecanum
